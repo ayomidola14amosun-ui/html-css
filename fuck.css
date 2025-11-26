@@ -1,0 +1,28 @@
+body{
+    background-color: rgb(21, 17, 17);
+    
+}
+.signin{
+    font-size: 100px;
+
+}
+.all{
+    background-color: white; height: 150vh;width: 40vw 20vw;margin: 100px;
+    display: flex;flex-direction: column;justify-content: right;align-items: center;padding: 70px;
+}
+.signup{
+    border-radius: 25px;
+    font-size: 25px;
+    height: 50px;
+    margin: 15px;
+    width: 500px;
+}
+.signinn{
+    background-color: red;
+    width: 500px;
+    height: 50px;
+    color: white;
+    font-size: large;
+    border-radius: 25px;
+    border: 1px;
+}

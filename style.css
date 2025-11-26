@@ -1,0 +1,39 @@
+.local {
+    border: 1px solid black;
+    margin: 10px;
+    background-color: rgb(159, 192, 192);
+
+}
+.foreign {
+    border: 1px solid rgb(84, 64, 64);
+    margin: 10px;
+    background-color: rgb(25, 48, 48);
+}
+
+*{
+    background-color: rgba(169, 196, 185, 0.879);
+}
+
+img{
+    width: 500px;
+    border-radius: 40px;
+    border: none;
+}
+div h2{
+    text-align: center;
+}
+.info{
+    text-align: center;
+    font-size: large;
+    font-style: normal;
+    font: bold;
+    font: 900;
+
+}
+img#paris{
+    display: block;
+}
+
+span.state{
+   background-color: rgb(197, 20, 20);
+}

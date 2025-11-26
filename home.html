@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tote Store</title>
+  <style>
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", sans-serif; color: #111; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+    }
+    .navbar {
+    width: 100%;
+    padding: 25px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+    .logo-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-group .logo {
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .logo-group .tagline {
+      font-size: 14px;
+      color: #666;
+      margin-top: 4px;
+    }
+   
+    .header-right {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .search {
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+      padding: 4px 8px;
+      font-size: 14px;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 300px;
+    }
+    .icon {
+      font-size: 18px;
+      color: #444;
+      cursor: pointer;
+    }
+
+   
+    .hero {
+      padding: 60px 0;
+      text-align: center;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 17px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    
+    .products {
+      padding: 60px 0 100px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 60px;
+      justify-items: center;
+    }
+    .product {
+      position: relative;
+      text-align: center;
+      max-width: 260px;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 6px;
+    }
+    .product:hover {
+      transform: scale(1.2);;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.1);
+    }
+    .product .title {
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #222;
+    }
+    .product .price {
+      margin-top: 8px;
+      color: #666;
+      font-weight: 500;
+    }
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 11px;
+      border-radius: 4px;
+    }
+
+    .product.featured {
+      grid-row: span 2;
+    }
+    .product.featured img {
+      max-width: 400px;
+      border-radius: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 60px;
+      margin-top: 80px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 60px 0 30px;
+    }
+    .footer-inner {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .footer-col {
+      flex: 1;
+      min-width: 180px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+    .footer-col a {
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .subscribe-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .subscribe-row input {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+      padding: 8px 10px;
+      color: #fff;
+      flex: 1;
+    }
+    .subscribe-row button {
+      background: #fff;
+      color: #111;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .copyright {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px) {
+      .grid, .grid-2 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+      .product.featured img {
+        max-width: 320px;
+      }
+    }
+    @media (max-width: 760px) {
+      .header-inner { flex-direction: column; gap: 12px; }
+      .nav { order: 2; }
+      .header-right { order: 3; }
+      .grid, .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .product.featured {
+        grid-column: 1 / -1;
+      }
+      .product.featured img {
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 480px) {
+      .grid, .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .search { display: none; }
+    }
+    img {
+      max-width: 100%;
+      height: 300px;
+    }
+  </style>
+</head>
+
+</html>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo-group">
+        <div class="logo">Tote</div>
+        <div class="tagline">Funky Printed Bags</div>
+      </div>
+
+     <nav class="navbar">
+    <div class="logo">
+        <h1>Tote</h1>
+        <p>Funky Printed Bags</p>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Gift Card</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="right-icons">
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+        </div>
+        <a href="#" class="login">Log In</a>
+        <a href="#" class="cart">🛍️</a>
+    </div>
+</nav>
+      <div class="header-right">
+        <div class="search">🔍 Search</div>
+        <div class="icon">👤 Log In</div>
+        <div class="icon">🛍️</div>
+      </div>
+    </div>
+  </header>
+
+  
+
+    <section class="products">
+      <div class="grid">
+        <div class="product"><div class="badge">Top Sellers</div><img src="./image 1.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><div class="badge">Top Sellers</div><img src="image 2.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product featured"><div class="badge">Top Sellers</div><img src="./image 3.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><div class="badge">Top Sellers</div><img src="./image 4.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="product"><img src="./image 5.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><img src="./image 6.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><img src="./image 7.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><img src="./image 8.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+      </div>
+
+            <div class="grid-2">
+        <div class="product"><img src="./image 9.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><img src="./image 10.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><img src="./image 11.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+        <div class="product"><img src="./image 12.webp" /><div class="title">I'm a product</div><div class="price">$15.00</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Store Policy</a>
+        <a href="#">Payment Methods</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div>Tel: 123-456-7890</div>
+        <a href="mailto:info@mysite.com">info@mysite.com</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+      </div>
+      <div class="footer-col">
+        <h4>Subscribe</h4>
+        <div class="subscribe-row">
+          <input type="email" placeholder="Email address">
+          <button>Subscribe Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2025 by Tote. Powered by You.</div>
+  </footer>
+
+</body>

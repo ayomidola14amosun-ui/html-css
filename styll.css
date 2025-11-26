@@ -1,0 +1,56 @@
+.sub{
+    border-radius: 7px;
+    background-color: #f7f7f7;
+    padding: 10px;
+    width: 370px;
+    background-color: blue;
+}
+   body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(-45deg, #ff6b6b, #f5f7fa, #4ecdc4, #1a535c);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+  }
+di{
+    text-align: center;
+    justify-content: center;
+}
+.nn{
+    border-radius: 5px;
+    padding: 5px;
+    width: 300px;
+}
+.my{
+     background-color: #ffffff;
+    width: 100px;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column; 
+    margin-left: 400px;
+    height: 1000px;
+      width: 100%;
+      max-width: 380px;
+      text-align: left;
+      justify-content: center;
+      padding: 20px;
+      border-radius: 25px;
+      gap: 10px;
+}
